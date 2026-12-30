@@ -1,0 +1,26 @@
+.dau { position: sticky; top: 0; z-index: 20; padding-top: var(--an-tren); border-bottom: 1px solid rgb(235 230 214 / 0.28); }
+.trong {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.2rem 2rem; flex-wrap: wrap;
+  width: min(100%, calc(var(--rong) + 2 * var(--le))); margin-inline: auto; padding: 0.35rem var(--le);
+}
+.ten { font-size: 2.1rem; text-decoration: none; padding: 0.35rem 0; white-space: nowrap; }
+.nav { display: flex; gap: 0.25rem; margin-inline: -0.7rem; }
+.nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem;
+  text-decoration: none; font-size: 1.125rem; color: var(--vach-2); white-space: nowrap;
+}
+.nav a:hover { color: var(--vach); }
+.nav a[aria-current] { color: var(--vach); }
+.nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0.7rem 0.35rem; height: 3px; background: var(--son-sang); border-radius: 60% 40% 50% 30%; }
+
+@media (max-width: 640px) {
+  .dau { position: static; }
+  .trong { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+  .ten { text-align: center; padding-bottom: 0; }
+  /* Sáu mục không vừa một hàng điện thoại nên xếp ba cột hai hàng. */
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-inline: calc(var(--le) * -1); border-top: 1px solid rgb(235 230 214 / 0.22); margin-top: 0.3rem; }
+  .nav a { justify-content: center; padding: 0 0.15rem; font-size: 1.0625rem; }
+  .nav a:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(235 230 214 / 0.22); }
+  .nav a:nth-child(n + 4) { border-top: 1px solid rgb(235 230 214 / 0.22); }
+  .nav a[aria-current]::after { inset-inline: 1.4rem; }
+}

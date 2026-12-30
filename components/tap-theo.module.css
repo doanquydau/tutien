@@ -1,0 +1,64 @@
+.hop { --cao: calc(100dvh - var(--an-tren) - var(--an-duoi)); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overflow: auto; }
+/* Phòng tập cần yên mắt, nên bỏ vân đá. */
+.hop.hop { background-image: none; }
+.hop[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.dau { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: var(--an-tren); padding: 0.6rem var(--le); font-weight: 600; }
+.dau div { display: flex; gap: 0.25rem; margin-right: -0.7rem; }
+.chu { background: none; border: 0; min-height: 2.75rem; padding: 0 0.7rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.than { display: grid; grid-template-columns: auto minmax(0, 30rem); justify-content: center; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: 0 var(--le); }
+.tranh { width: min(36vw, calc((var(--cao) - 13.5rem) * 0.9)); color: var(--muc); }
+.moTa { margin-top: 0.8rem; font-size: 1.25rem; line-height: 1.5; }
+.tho { display: flex; align-items: center; gap: 1.6rem; margin-top: 2rem; min-height: 7.5rem; }
+.vong { flex: none; width: 7.5rem; height: 7.5rem; display: grid; place-items: center; border: 1.5px solid var(--vach-2); border-radius: 50%; }
+.vong span { width: 100%; height: 100%; border-radius: 50%; background: var(--vach); transform: scale(0.34); transition: transform var(--giay) cubic-bezier(0.4, 0, 0.5, 1); }
+.vong[data-hit="true"] span { transform: scale(0.94); }
+.nhac { font-size: 1.7rem; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums lining-nums; }
+.chan { position: sticky; bottom: 0; background: var(--bia); padding: 1rem var(--le) calc(1.2rem + var(--an-duoi)); }
+.tien { height: 5px; background: rgb(235 230 214 / 0.22); overflow: hidden; }
+.tien span { display: block; height: 100%; background: var(--son-sang); transform-origin: left; transition: transform 1s linear; }
+.nut { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+.nut button:disabled { opacity: 0.35; cursor: default; }
+.gio { margin-left: 0.7rem; font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+
+@media (max-width: 760px) {
+  .than { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 1rem; }
+  .tranh { width: min(60vw, 29dvh); }
+  .loi { width: 100%; display: flex; flex-direction: column; }
+  .loi > div:first-child { display: contents; }
+  .moTa { order: 1; }
+  .moTa { font-size: 1.125rem; }
+  .tho { margin-top: 0.8rem; min-height: 5.5rem; gap: 1.1rem; }
+  .vong { width: 5.5rem; height: 5.5rem; }
+  .nhac { font-size: 1.45rem; }
+  .chan { padding-top: 0.6rem; }
+  .nut { gap: 0.5rem; }
+  .nut button { flex: 1 0 auto; padding-inline: 0.5rem; font-size: 1.0625rem; white-space: nowrap; }
+  .gio { margin-left: 0.45rem; }
+}
+/* Điện thoại thấp: thu tranh và vòng thở để lời dẫn không phải cuộn. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .than { gap: 0.6rem; }
+  .tranh { width: 21dvh; }
+  .tho { margin-top: 0.5rem; min-height: 4rem; }
+  .vong { width: 4rem; height: 4rem; }
+  .moTa { margin-top: 0.5rem; line-height: 1.4; }
+}
+@media (max-width: 340px) {
+  .nut { gap: 0.35rem; }
+  .nut button { padding-inline: 0.3rem; font-size: 1rem; }
+}
+/* Điện thoại xoay ngang: vòng thở lên ngay dưới tên thế, tranh đứng cạnh. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .dau { padding-block: 0.1rem; }
+  .than { align-items: start; gap: 2rem; grid-template-columns: auto minmax(0, 34rem); }
+  .tranh { width: calc((var(--cao) - 9.5rem) * 0.88); }
+  .loi { display: flex; flex-direction: column; }
+  .loi > div:first-child { display: contents; }
+  .loi h2 { font-size: 2.3rem; }
+  .tho { margin-top: 0.3rem; min-height: 3.6rem; gap: 1rem; }
+  .vong { width: 3.6rem; height: 3.6rem; }
+  .nhac { font-size: 1.35rem; }
+  .moTa { order: 1; margin-top: 0.4rem; font-size: 1.125rem; line-height: 1.4; }
+  .chan { padding-block: 0.5rem calc(0.5rem + var(--an-duoi)); }
+  .nut { margin-top: 0.5rem; }
+}

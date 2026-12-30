@@ -1,0 +1,29 @@
+/* Số trên tranh và số trong bảng dùng chung data-so để sáng lên cùng nhau */
+.tranh { position: relative; max-width: 62rem; margin: 1.2rem auto 0; }
+.tranh img { width: 100%; mask-image: linear-gradient(to right, transparent, #000 5%, #000 91%, transparent); }
+.tranh span {
+  position: absolute; width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--bia); border: 2.5px solid var(--son-sang); font-size: 1.1875rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; transition: background-color 0.15s, color 0.15s;
+}
+.bac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1.6rem; }
+.bac li { display: grid; grid-template-columns: 1.3rem 6.8rem minmax(0, 1fr); align-content: start; gap: 0 0.7rem; align-items: baseline; padding: 0.5rem 0.4rem 0.55rem; line-height: 1.35; border-top: 1px solid rgb(235 230 214 / 0.3); }
+.bac li::before { content: attr(data-so); font-weight: 700; color: var(--son-sang); font-variant-numeric: lining-nums; }
+.bac em { font-style: normal; }
+.bac a { text-decoration-color: rgb(235 230 214 / 0.45); }
+.bac span { grid-column: 3; }
+.bac li:hover, .bac li:focus-within { background: rgb(235 230 214 / 0.09); }
+.khoi:has(li[data-so="1"]:is(:hover, :focus-within)) span[data-so="1"],
+.khoi:has(li[data-so="2"]:is(:hover, :focus-within)) span[data-so="2"],
+.khoi:has(li[data-so="3"]:is(:hover, :focus-within)) span[data-so="3"],
+.khoi:has(li[data-so="4"]:is(:hover, :focus-within)) span[data-so="4"],
+.khoi:has(li[data-so="5"]:is(:hover, :focus-within)) span[data-so="5"],
+.khoi:has(li[data-so="6"]:is(:hover, :focus-within)) span[data-so="6"],
+.khoi:has(li[data-so="7"]:is(:hover, :focus-within)) span[data-so="7"],
+.khoi:has(li[data-so="8"]:is(:hover, :focus-within)) span[data-so="8"],
+.khoi:has(li[data-so="9"]:is(:hover, :focus-within)) span[data-so="9"] { background: var(--vach); color: var(--muc); }
+@media (max-width: 1080px) { .bac { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .bac { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .tranh { margin: 1rem calc(var(--le) * -1 + 0.3rem) 0; }
+  .tranh span { width: 1.45rem; height: 1.45rem; margin: -0.725rem 0 0 -0.725rem; border-width: 2px; font-size: 0.95rem; }
+}

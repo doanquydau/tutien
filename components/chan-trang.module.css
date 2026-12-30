@@ -1,0 +1,10 @@
+.chan { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 3rem calc(3.5rem + var(--an-duoi)); }
+/* Trang kết thúc bằng mặt bia thì chân trang nối liền, chỉ ngăn bằng một nét. */
+main:has(> :global(.nen-bia):last-child) + .chan { margin-top: 0; border-top: 1px solid rgb(235 230 214 / 0.28); }
+.chan > div { display: grid; gap: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr); }
+.ten { font-size: 2.6rem; }
+.loi { display: grid; gap: 1rem 2.5rem; color: var(--vach-2); font-size: 1.0625rem; }
+@media (min-width: 900px) {
+  .chan > div { grid-template-columns: 17rem 1fr; }
+  .loi { grid-template-columns: 1fr 1fr; }
+}

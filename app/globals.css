@@ -1,0 +1,97 @@
+/* Giấy nhuộm hoàng bá, mực tùng yên, dấu chu sa, và mặt bia đá. */
+:root {
+  --giay: #dcc794;
+  --giay-dam: #cdb479;
+  --tam: #f4f0e4;
+  --muc: #1a1a18;
+  --muc-2: #463b27;
+  --son: #8c1f16;
+  --son-sang: #e0563f;
+  --bia: #1b1c1b;
+  --vach: #ebe6d6;
+  --vach-2: #b9b4a4;
+
+  --thu-phap: var(--font-thu-phap), "Snell Roundhand", cursive;
+  --chu-sach: var(--font-chu-sach), "Palatino Linotype", Georgia, serif;
+  --chu-han: var(--font-chu-han), var(--font-bu-han-1), var(--font-bu-han-2), "Songti SC", "Noto Serif TC", serif;
+
+  /* Phần màn hình bị tai thỏ, đồng hồ và thanh vuốt che. Capacitor đặt --safe-area-* trên Android, nơi env() hay sai. */
+  --an-tren: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --an-duoi: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --an-ngang: max(var(--safe-area-inset-left, env(safe-area-inset-left, 0px)), var(--safe-area-inset-right, env(safe-area-inset-right, 0px)));
+
+  --le: max(clamp(1.15rem, 4.5vw, 4rem), var(--an-ngang));
+  --rong: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(5.5rem + var(--an-tren)); -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--giay) url("/hinh/nen-giay.webp") 0 0 / 512px;
+  color: var(--muc);
+  font-family: var(--chu-sach);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--son); outline-offset: 3px; border-radius: 2px; }
+.nen-bia :focus-visible { outline-color: var(--son-sang); }
+::selection { background: var(--son); color: var(--tam); }
+
+.bo-qua { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--tam); padding: 0.5rem 1rem; }
+.bo-qua:focus { top: calc(1rem + var(--an-tren)); }
+
+/* Đầu trang trôi đi khi cuộn, nên giữ một dải bia dưới đồng hồ cho chữ trên đó luôn đọc được. */
+body::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 30; height: var(--an-tren); background: var(--bia) url("/hinh/nen-bia.webp") 0 0 / 512px; }
+
+/* Chữ */
+.thu-phap { font-family: var(--thu-phap); font-weight: 400; line-height: 1.02; text-wrap: balance; }
+.tua-1 { font-size: clamp(3.6rem, 2.4rem + 5vw, 6.4rem); }
+.tua-2 { font-size: clamp(2.7rem, 2.2rem + 1.8vw, 3.8rem); }
+.tua-3 { font-size: clamp(2rem, 1.8rem + 0.6vw, 2.4rem); }
+.chu-han { font-family: var(--chu-han); font-weight: 400; }
+.dan-nhap { font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); line-height: 1.5; max-width: 38rem; }
+.phu { color: var(--muc-2); }
+.nen-bia .phu { color: var(--vach-2); }
+
+/* Bố cục */
+.khung { width: min(100%, calc(var(--rong) + 2 * var(--le))); margin-inline: auto; padding-inline: var(--le); }
+.nen-bia { background: var(--bia) url("/hinh/nen-bia.webp") 0 0 / 512px; color: var(--vach); }
+.doan > * + * { margin-top: 0.9em; }
+.doan { max-width: 40rem; }
+
+/* Nút */
+.nut {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.4rem;
+  background: var(--son); color: var(--tam); border: 0; border-radius: 3px; cursor: pointer;
+  font-size: 1.1875rem; font-weight: 600; text-decoration: none; line-height: 1.2;
+  box-shadow: inset 0 0 0 2px var(--son), inset 0 0 0 3px rgb(244 240 228 / 0.55);
+  transition: background-color 0.15s;
+}
+.nut:hover { background: #741810; }
+.nut:active { transform: translateY(1px); }
+.nut-vien { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.nut-vien:hover { background: rgb(235 230 214 / 0.12); }
+
+/* Khung bản khắc: viền dày ngoài, viền mảnh trong như sách mộc bản */
+.ban-khac { position: relative; background: var(--tam); border: 3px solid var(--muc); padding: 5px; }
+.ban-khac::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--muc); pointer-events: none; }
+.ban-khac img { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
