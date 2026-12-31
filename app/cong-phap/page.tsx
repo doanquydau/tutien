@@ -37,7 +37,7 @@ export default function TrangCongPhap() {
   return (
     <div className={`khung ${s.trang}`}>
       <h1 className="thu-phap tua-1">Công pháp</h1>
-      <p className="dan-nhap">Mỗi bộ có tranh từng thế, nhịp thở và thời gian giữ. Mới bắt đầu thì chọn Tĩnh Tọa nếu thích ngồi, Bát Đoạn Cẩm nếu thích động.</p>
+      <p className="dan-nhap">Mỗi bộ có tranh từng thế, nhịp thở và thời gian giữ. Mới bắt đầu thì chọn Tĩnh Tọa nếu thích ngồi, Bát Đoạn Cẩm nếu thích động, hoặc để <Link href="/nhap-mon">trang Nhập môn</Link> chọn giúp.</p>
       <Link className={s.moc} href="/cong-phap/than-thuc">
         <BanKhac tranh="than-thuc/ngoai-phong" alt="" />
         <div>

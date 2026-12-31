@@ -63,10 +63,11 @@
 }
 
 .than { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 1.6rem 4rem; align-items: center; }
-.than a { margin-top: 1.5rem; }
+.than > div > a { margin-top: 1.5rem; }
 @media (max-width: 760px) {
   .than { grid-template-columns: minmax(0, 1fr); }
-  .than > :first-child { max-width: 22rem; }
+  /* Chữ đứng trước tranh như các mục khác, để hai tranh không nằm chồng nhau. */
+  .than > :first-child { max-width: 22rem; order: 1; }
 }
 
 .nghe { display: grid; gap: 1.6rem 1.6rem; margin-top: 2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -17,10 +17,11 @@
   .dau { position: static; }
   .trong { flex-direction: column; align-items: stretch; padding-bottom: 0; }
   .ten { text-align: center; padding-bottom: 0; }
-  /* Sáu mục không vừa một hàng điện thoại nên xếp ba cột hai hàng. */
-  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-inline: calc(var(--le) * -1); border-top: 1px solid rgb(235 230 214 / 0.22); margin-top: 0.3rem; }
-  .nav a { justify-content: center; padding: 0 0.15rem; font-size: 1.0625rem; }
-  .nav a:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(235 230 214 / 0.22); }
-  .nav a:nth-child(n + 4) { border-top: 1px solid rgb(235 230 214 / 0.22); }
-  .nav a[aria-current]::after { inset-inline: 1.4rem; }
+  /* Bảy mục không vừa một hàng điện thoại nên xếp hàng trên bốn, hàng dưới ba. */
+  .nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; margin-inline: calc(var(--le) * -1); border-top: 1px solid rgb(235 230 214 / 0.22); margin-top: 0.3rem; }
+  .nav a { grid-column: span 3; justify-content: center; padding: 0 0.1rem; font-size: 1.0625rem; }
+  .nav a:nth-child(n + 5) { grid-column: span 4; }
+  .nav a:not(:first-child, :nth-child(5)) { border-left: 1px solid rgb(235 230 214 / 0.22); }
+  .nav a:nth-child(n + 5) { border-top: 1px solid rgb(235 230 214 / 0.22); }
+  .nav a[aria-current]::after { inset-inline: 1.1rem; }
 }

@@ -1,4 +1,4 @@
-import type { Muc } from "./kieu";
+import type { LamThu, Muc } from "./kieu";
 
 /** Ví linh khí với nước. Xếp theo đường đi: ngoài trời, dưới đất, đông thành đá, vào người, lọc xong, cặn thải. */
 export const NHU_NUOC: (Muc & { nuoc: string; han: string })[] = [
@@ -26,6 +26,21 @@ export const THO_NAP: (Muc & { han: string; alt: string })[] = [
   { ten: "Luyện", han: "煉", moTa: "Để khí xoay trong đan điền vài vòng cho cặn tách ra. Phần trong ở lại thành chân khí. Mười phần hít vào, người mới giữ được một.", alt: "Vòng xoáy khí lớn ở bụng, vài mảnh cặn đen rơi xuống dưới." },
   { ten: "Thổ", han: "吐", moTa: "Thở ra bằng miệng, dài hơn lúc hít. Cặn theo hơi thở ra ngoài như khói xám. Rồi quay lại bước hai.", alt: "Đạo sĩ ngồi nghiêng, thở ra những dải khói mực đậm." },
 ];
+/** Bốn bước thổ nạp, bỏ linh khí đi, còn lại là thở bụng. */
+export const THO_NAP_THU: LamThu = {
+  ten: "Thổ nạp ba phút, bản ngoài đời",
+  moTa: "Bỏ linh khí đi thì phần còn lại là thở chậm bằng bụng. Nằm tập dễ hơn ngồi, và có cuốn sách làm chứng.",
+  thoiGian: "3 phút",
+  canCo: ["Sàn nhà hoặc giường cứng", "Một cuốn sách dày bằng hai ngón tay"],
+  buoc: [
+    "Cảm. Nằm ngửa, co hai gối, đặt sách lên bụng dưới rốn. Để nguyên hơi thở, chỉ xem sách nhúc nhích ra sao, năm hơi.",
+    "Nạp. Hít bằng mũi, đếm một tới bốn, cho sách nâng lên. Ngực gần như đứng yên. Hít bảy phần thôi, đừng đầy.",
+    "Luyện. Để hơi tự quay đầu, đừng nín. Chỗ ngừng tự nhiên ấy ngắn hơn một nhịp.",
+    "Thổ. Thở ra bằng mũi hoặc chúm môi, đếm một tới sáu, sách hạ xuống hết. Cuối hơi hóp bụng nhẹ.",
+    "Lặp lại mười tám hơi, vừa đúng ba phút. Bỏ sách ra, nằm yên năm hơi, nghiêng người rồi chống tay ngồi dậy.",
+  ],
+  xong: "Sách lên xuống êm, không giật. Ngồi dậy thấy vai nhẹ, tay ấm hơn. Nếu thấy chóng mặt thì lần sau hít ít đi.",
+};
 export const LOI_THO_NAP = [
   "Tham, hít quá sức chứa. Kinh mạch rách trước, đan điền nứt sau",
   "Hít nhiều mà thở ra vội. Trọc khí đọng lại, luyện càng lâu người càng nặng",

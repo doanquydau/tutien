@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BanKhac } from "@/components/ban-khac";
+import { LamThu } from "@/components/lam-thu";
 import { TranhDanhSo } from "@/components/tranh-danh-so";
 import { canhGioi } from "@/data/canh-gioi";
-import { BA_NGAN, BUOC_NGO, CHON_DAO, DO_SAU, GOC_TICH_DAO, HAI_NGO, NGOAI_DOI_NGO, NHANH_CHAM, NHOM_DAO, SO_DAO } from "@/data/dai-dao";
+import { BA_MUOI_NGAY, BA_NGAN, BUOC_NGO, CHON_DAO, DO_SAU, GOC_TICH_DAO, HAI_NGO, NGOAI_DOI_NGO, NHANH_CHAM, NHOM_DAO, SO_DAO } from "@/data/dai-dao";
 import type { Muc } from "@/data/kieu";
 import toaDo from "@/data/toa-do-ba-ngan-dao.json";
 import s from "./dai-dao.module.css";
@@ -119,7 +120,7 @@ export default function TrangDaiDao() {
 
         <section className={s.phan} id="ba-muoi-dao">
           <h2 className="thu-phap tua-2">Ba mươi đạo hay gặp</h2>
-          <p className="dan-nhap">Mỗi đạo có một cái lẽ, và một chỗ để nhìn vào mà ngộ. Cái lẽ ở đây chỉ là một cách nói, người khác ngộ ra câu khác cũng đúng.</p>
+          <p className="dan-nhap">Mỗi đạo có một cái lẽ, một chỗ để người trong truyện nhìn vào mà ngộ, và một việc nhỏ mình làm thử được. Cái lẽ ở đây chỉ là một cách nói, người khác ngộ ra câu khác cũng đúng.</p>
           {NHOM_DAO.map((n) => (
             <section key={n.slug} id={n.slug} className={s.nhom}>
               <div className={s.nhomDau}>
@@ -137,8 +138,13 @@ export default function TrangDaiDao() {
                     <h4>
                       {d.href ? <Link href={d.href}>{d.ten}</Link> : d.ten} <Han>{d.han}</Han>
                     </h4>
-                    <p>{d.le}</p>
-                    <p className="phu">{d.ngo}</p>
+                    <div>
+                      <p>{d.le}</p>
+                      <p className="phu">{d.ngo}</p>
+                    </div>
+                    <p>
+                      <strong>Thử hôm nay:</strong> {d.thu}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -171,6 +177,9 @@ export default function TrangDaiDao() {
         <section className={s.phan} id="ngoai-doi">
           <h2 className="thu-phap tua-2">Ngoài đời</h2>
           <p className="dan-nhap">Không có đạo nào bắn ra lửa, nhưng chuyện nhìn mãi rồi bỗng hiểu ra thì có thật.</p>
+          <div className={s.thu}>
+            <LamThu v={BA_MUOI_NGAY} />
+          </div>
           <Doi ds={NGOAI_DOI_NGO} />
           <div className={s.nut}>
             <Link className="nut" href="/cong-phap/noi-quan">

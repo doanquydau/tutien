@@ -71,6 +71,5 @@
 .dan:hover strong { color: var(--son); }
 @media (max-width: 860px) { .hai { grid-template-columns: minmax(0, 1fr); } }
 
-.doi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2.4rem; margin-top: 1.6rem; }
-.doi dt { font-weight: 700; font-size: 1.25rem; line-height: 1.35; }
-.doi dd { line-height: 1.5; margin-top: 0.2rem; }
+.thu { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; margin-top: 1.6rem; }
+.tap { margin-top: 0.7rem; border-left: 4px solid var(--son); padding-left: 0.9rem; }

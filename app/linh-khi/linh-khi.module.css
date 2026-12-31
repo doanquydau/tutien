@@ -49,8 +49,8 @@
 .that { margin-top: 1.6rem; }
 
 .hai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.5rem; margin-top: 2.4rem; align-items: start; }
-.hai h3 { font-size: 1.35rem; line-height: 1.3; padding-bottom: 0.5rem; border-bottom: 1px solid var(--muc); margin-bottom: 0.9rem; }
-.hai p { line-height: 1.5; margin-bottom: 1.1rem; }
+.hai > div > h3 { font-size: 1.35rem; line-height: 1.3; padding-bottom: 0.5rem; border-bottom: 1px solid var(--muc); margin-bottom: 0.9rem; }
+.hai .tiep { line-height: 1.5; margin-top: 1.1rem; }
 .gach { display: grid; gap: 0.6rem; }
 .gach li { padding-left: 1.3rem; position: relative; line-height: 1.5; }
 .gach li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 0.7rem; height: 3px; background: var(--son); border-radius: 60% 30% 50% 40%; transform: rotate(-8deg); }

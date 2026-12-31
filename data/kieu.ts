@@ -27,6 +27,21 @@ export type SlugVatPham =
 
 export type Muc = { ten: string; moTa: string };
 
+/** Một việc làm thử được ngoài đời, đủ chi tiết để làm theo ngay. */
+export type LamThu = {
+  ten: string;
+  moTa?: string;
+  thoiGian: string;
+  canCo?: string[];
+  buoc: string[];
+  /** Làm xong thì thấy gì, để tự biết là đã làm đúng. */
+  xong: string;
+};
+
+/** Một chỗ hay sai và cách chữa. */
+export type Loi = { loi: string; sua: string };
+export type HoiDap = { hoi: string; dap: string };
+
 export type CanhGioi = {
   slug: SlugCanhGioi;
   so: number;
@@ -37,7 +52,9 @@ export type CanhGioi = {
   noiKhiO: string;
   nguyenLy: string[];
   trongTruyen: Muc[];
-  ngoaiDoi: Muc[];
+  ngoaiDoi: LamThu[];
+  /** Ngoài đời, tập tới mức nào thì nên sang chặng sau. */
+  quaBac: string;
   tang: Muc[];
   dauHieu: string[];
   hiemHoa: string[];
@@ -47,32 +64,70 @@ export type CanhGioi = {
   altTranh: string;
 };
 
-export type BuocTap = {
-  ten: string;
-  han?: string;
-  moTa: string;
-  hoiTho: string;
-  /** Bước để hơi thở tự nhiên: phòng tập không đếm nhịp. */
-  thaTho?: true;
-  giay: number;
+/** Động tác lặp lại theo hơi thở: một hơi vào, một hơi ra là một lần. */
+export type Lap = {
+  /** Số giây để đọc lời và vào thế, trước lần đầu. */
+  vao: number;
+  lan: number;
+  hit: string;
+  tho: string;
+  /** Tên hai bên, nếu động tác làm cả hai bên. */
+  ben?: [string, string];
+  /** Làm hết một bên rồi mới đổi. Không ghi thì mỗi lần đổi một bên. */
+  hetMotBen?: true;
+  /** Số lần có ý nghĩa riêng, tập ngắn hay dài cũng làm đúng chừng ấy. */
+  dungSo?: true;
 };
 
-export type CongPhap = {
+type BuocChung = { ten: string; han?: string; moTa: string; hoiTho: string };
+
+/** Một thế trong bài tập được: hoặc giữ yên bấy nhiêu giây, hoặc lặp bấy nhiêu lần. */
+export type BuocTap = BuocChung & {
+  /** Làm từng động, theo thứ tự. */
+  cach: string[];
+  /** Cách tự biết là đúng. */
+  dung: string;
+  /** Bản nhẹ hơn cho người mới, người đau mỏi. */
+  nhe?: string;
+  /** Bước để hơi thở tự nhiên: phòng tập không đếm nhịp. */
+  thaTho?: true;
+} & ({ giay: number; lap?: undefined } | { lap: Lap; giay?: undefined });
+
+type CongPhapChung = {
   slug: SlugCongPhap;
   ten: string;
   han: string;
-  loai: "that" | "truyen";
   canhGioi: SlugCanhGioi[];
   tuThe: "Ngồi" | "Đứng" | "Đi";
   thoiLuong: string;
   tomTat: string;
   nguyenLy: string[];
   nguonGoc: string;
-  nhip: { hit: number; tho: number };
-  buoc: BuocTap[];
-  loiHay: string[];
   canTrong: string;
 };
+
+export type Nhip = { hit: number; tho: number };
+
+export type BaiTap = CongPhapChung & {
+  loai: "that";
+  nhip: Nhip;
+  chuanBi: string[];
+  buoc: BuocTap[];
+  loiHay: Loi[];
+  loTrinh: Muc[];
+  /** Tập đều thì được gì, nói cho đúng mức. */
+  duocGi: string;
+  hoiDap: HoiDap[];
+};
+
+export type CongPhapTruyen = CongPhapChung & {
+  loai: "truyen";
+  buoc: BuocChung[];
+  loiHay: string[];
+  lamThu: LamThu;
+};
+
+export type CongPhap = BaiTap | CongPhapTruyen;
 
 export type ViThuoc = { ten: string; luong: string; vai: "Quân" | "Thần" | "Tá" | "Sứ"; viec: string };
 export type HoaHau = { ten: string; lua: 0 | 1 | 2 | 3; lau: string; moTa: string };
@@ -100,7 +155,13 @@ export type PhamPhuong = {
   khauPhan: string;
   thoiGian: string;
   nguyenLieu: { ten: string; luong: string }[];
-  buoc: string[];
+  dungCu: string[];
+  buoc: { ten: string; lau?: string; moTa: string; nhin: string }[];
+  /** Lỡ tay thì chữa thế nào. */
+  cuu: Loi[];
+  /** Thiếu món này thì thay bằng món gì. */
+  doiVi: string[];
+  cat: string;
   lucDung: string;
   luuY: string[];
 };
@@ -115,6 +176,7 @@ export type Nghe = {
   quyTrinh: Muc[];
   loiHay: string[];
   ngoaiDoi: string;
+  lamThu: LamThu;
 };
 
 export type VatPham = {
@@ -142,11 +204,13 @@ export type Thuat = {
   tomTat: string;
   cach: string[];
   gia: string;
+  /** Phần có thật của thuật này, tập được ngoài đời. */
+  tap: string;
   altTranh: string;
 };
 
 export type SlugNhomDao = "ngu-hanh" | "thien-tuong" | "vo-dao" | "ky-nghe" | "long-nguoi" | "chi-cao";
 
-/** Một đạo: cái lẽ của nó, và nhìn vào đâu để ngộ ra. */
-export type Dao = { ten: string; han: string; le: string; ngo: string; href?: string };
+/** Một đạo: cái lẽ của nó, nhìn vào đâu để ngộ ra, và một việc nhỏ làm thử được hôm nay. */
+export type Dao = { ten: string; han: string; le: string; ngo: string; thu: string; href?: string };
 export type NhomDao = { slug: SlugNhomDao; ten: string; han: string; tom: string; moTa: string; alt: string; dao: Dao[] };

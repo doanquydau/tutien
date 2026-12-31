@@ -40,16 +40,22 @@
 .phan > h2 { margin-bottom: 1.1rem; }
 
 .buoc { display: grid; gap: clamp(2rem, 5vw, 3.2rem); }
-.buoc li { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.2rem 2.8rem; align-items: center; }
+.buoc > li { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.2rem 2.8rem; align-items: start; }
+/* Lời dài hơn tranh, nên tranh đi theo khi đọc từng động. */
+@media (min-width: 701px) { .buoc > li > :global(.ban-khac) { position: sticky; top: 5.5rem; } }
 .buoc h3 { display: flex; align-items: baseline; gap: 0.7rem; }
 .so { color: var(--son); }
 .cau { font-size: 1.35rem; margin-top: 0.3rem; color: var(--muc-2); }
 .moTa { margin-top: 0.7rem; max-width: 36rem; }
-.tho { margin-top: 0.9rem; display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 1.2rem; }
+.tho { margin-top: 0.9rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 1.2rem; max-width: 40rem; line-height: 1.5; }
 .tho dt { color: var(--muc-2); }
 .tho dd { font-weight: 600; }
+.tho .thuong { font-weight: 400; }
+.dong { counter-reset: d; margin-top: 0.9rem; max-width: 40rem; }
+.dong li { counter-increment: d; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0; border-top: 1px solid rgb(26 26 24 / 0.45); padding: 0.5rem 0; line-height: 1.5; }
+.dong li::before { content: counter(d); color: var(--son); font-weight: 700; font-variant-numeric: lining-nums; }
 @media (max-width: 700px) {
-  .buoc li { grid-template-columns: minmax(0, 1fr); }
+  .buoc > li { grid-template-columns: minmax(0, 1fr); }
 }
 
 .hai { display: grid; gap: 2rem 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
@@ -57,5 +63,15 @@
 .gach { display: grid; gap: 0.6rem; }
 .gach li { padding-left: 1.3rem; position: relative; }
 .gach li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 3px; background: var(--son); border-radius: 60% 30% 50% 40%; transform: rotate(-8deg); }
-.can { border: 3px solid var(--son); padding: 1.3rem 1.5rem 1.5rem; }
+.can { align-self: start; border: 3px solid var(--son); padding: 1.3rem 1.5rem 1.5rem; }
 .can h2 { color: var(--son); }
+.moi { margin-top: 1rem; }
+.lo { border-block: 3px solid var(--muc); margin-bottom: 1.6rem; max-width: 52rem; }
+.lo > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.1rem 1.6rem; padding: 0.75rem 0; }
+.lo > div + div { border-top: 1px solid var(--muc); }
+.lo dt { font-weight: 700; }
+.lo dd { line-height: 1.5; }
+@media (max-width: 560px) { .lo > div { grid-template-columns: minmax(0, 1fr); } }
+.hoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 3rem; }
+.hoi dt { font-weight: 700; font-size: 1.25rem; line-height: 1.35; }
+.hoi dd { line-height: 1.5; margin-top: 0.25rem; }

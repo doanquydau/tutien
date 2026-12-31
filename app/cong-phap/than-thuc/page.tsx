@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnTrien } from "@/components/an-trien";
 import { BanKhac } from "@/components/ban-khac";
+import { LamThu } from "@/components/lam-thu";
 import { TranhDanhSo } from "@/components/tranh-danh-so";
 import { canhGioi } from "@/data/canh-gioi";
 import { congPhap } from "@/data/cong-phap";
@@ -96,7 +97,7 @@ export default function TrangThanThuc() {
 
         <section className={s.phan} id="dung">
           <h2 className="thu-phap tua-2">Dùng thần thức</h2>
-          <p className="dan-nhap">Tám thuật thường gặp trong truyện, xếp theo cảnh giới bắt đầu dùng được. Thuật nào cũng có cái giá của nó.</p>
+          <p className="dan-nhap">Tám thuật thường gặp trong truyện, xếp theo cảnh giới bắt đầu dùng được. Thuật nào cũng có cái giá của nó, và một phần nhỏ tập được ngoài đời.</p>
           <ul className={s.dung}>
             {THUAT.map((t) => (
               <li key={t.slug} id={t.slug}>
@@ -119,6 +120,9 @@ export default function TrangThanThuc() {
                   </ol>
                   <p>
                     <strong>Cái giá:</strong> {t.gia}
+                  </p>
+                  <p className={s.tap}>
+                    <strong>Tập ngoài đời:</strong> {t.tap}
                   </p>
                 </div>
               </li>
@@ -154,17 +158,14 @@ export default function TrangThanThuc() {
           </div>
         </section>
 
-        <section className={s.phan}>
+        <section className={s.phan} id="ngoai-doi">
           <h2 className="thu-phap tua-2">Ngoài đời</h2>
           <p className="dan-nhap">Bỏ phần phép thuật đi thì thần thức là sự chú ý. Nó cũng gom lại được, mở ra được, và cũng biết mệt.</p>
-          <dl className={s.doi}>
-            {NGOAI_DOI.map((m) => (
-              <div key={m.ten}>
-                <dt>{m.ten}</dt>
-                <dd>{m.moTa}</dd>
-              </div>
+          <div className={s.thu}>
+            {NGOAI_DOI.map((v) => (
+              <LamThu key={v.ten} v={v} />
             ))}
-          </dl>
+          </div>
         </section>
       </div>
     </>

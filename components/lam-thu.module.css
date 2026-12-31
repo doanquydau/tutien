@@ -1,0 +1,9 @@
+.to { background: var(--tam); border: 3px solid var(--muc); padding: clamp(1.1rem, 2.6vw, 1.7rem); line-height: 1.5; }
+.dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 1.4rem; margin-bottom: 0.4rem; }
+.dau h3, .dau h4 { font-size: 1.4rem; line-height: 1.25; margin: 0; padding: 0; border: 0; }
+.gio { color: var(--son); font-weight: 700; }
+.can { margin-top: 0.7rem; }
+.buoc { counter-reset: b; margin-top: 0.8rem; }
+.buoc li { counter-increment: b; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); border-top: 1px solid rgb(26 26 24 / 0.45); padding: 0.5rem 0; line-height: 1.45; }
+.buoc li::before { content: counter(b); color: var(--son); font-weight: 700; font-variant-numeric: lining-nums; }
+.xong { border-top: 1px solid rgb(26 26 24 / 0.45); padding-top: 0.7rem; }

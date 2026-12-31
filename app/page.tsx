@@ -28,8 +28,8 @@ export default function TrangChu() {
             <Link className="nut" href="/canh-gioi/luyen-khi">
               Bắt đầu từ Luyện Khí
             </Link>
-            <Link className="nut nut-vien" href="/cong-phap">
-              Xem công pháp
+            <Link className="nut nut-vien" href="/nhap-mon">
+              Tập từ đâu
             </Link>
           </div>
         </div>
@@ -48,6 +48,20 @@ export default function TrangChu() {
           </div>
         </div>
         <BanKhac tranh="linh-khi/linh-khi" alt="Đạo sĩ ngồi giữa hồ, linh khí như bụi sáng từ trời, núi và nước trôi về phía người." />
+      </section>
+
+      <section className={`khung ${s.muc} ${s.than}`}>
+        <BanKhac tranh="cong-phap/tinh-toa-2" alt="Đạo sĩ ngồi xếp bằng trên đệm, hai tay đặt trước bụng dưới." />
+        <div>
+          <h2 className="thu-phap tua-2">Chưa tập bao giờ</h2>
+          <p className="dan-nhap">Tuần đầu chỉ cần mười phút mỗi ngày và một góc nhà. Trang Nhập môn giúp chọn bài theo sức mình, xếp sẵn lịch bốn tuần và chỉ rõ khi nào phải dừng.</p>
+          <div className={s.nutKhi}>
+            <Link className="nut" href="/nhap-mon">
+              Mở trang Nhập môn
+            </Link>
+            <Link href="/nhap-mon#tu-dien">Tra chữ lạ: đan điền, canh giờ, nén nhang</Link>
+          </div>
+        </div>
       </section>
 
       <section className={`khung ${s.muc}`}>
@@ -96,7 +110,7 @@ export default function TrangChu() {
         <div className={`khung ${s.dauCuon}`}>
           <div>
             <h2 className="thu-phap tua-2">Bát Đoạn Cẩm, mở cuộn ra tập</h2>
-            <p className="dan-nhap">Tám động tác có thật, đứng tại chỗ, mười hai phút. Kéo cuộn tranh sang ngang để xem đủ tám thế.</p>
+            <p className="dan-nhap">Tám động tác có thật, đứng tại chỗ, mười một phút. Kéo cuộn tranh sang ngang để xem đủ tám thế.</p>
           </div>
           <Link className="nut" href="/cong-phap/bat-doan-cam">
             Mở bài tập

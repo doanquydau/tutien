@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import s from "./dau-trang.module.css";
 
 const MUC = [
+  { href: "/nhap-mon", ten: "Nhập môn" },
   { href: "/linh-khi", ten: "Linh khí" },
   { href: "/canh-gioi", ten: "Cảnh giới" },
   { href: "/cong-phap", ten: "Công pháp" },

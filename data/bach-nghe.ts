@@ -21,6 +21,20 @@ export const NGHE: Nghe[] = [
     ],
     loiHay: ["Mở nắp vì tò mò, đan thành tro", "Võ hỏa quá sớm, ngoài cháy trong sống", "Không tẩy lò, đan mẻ sau lẫn vị mẻ trước"],
     ngoaiDoi: "Thuật luyện đan cổ là một gốc của hóa học và đã góp phần sinh ra thuốc súng. Nó cũng giết nhiều người vì thủy ngân, chì, thạch tín. Đừng bao giờ thử uống khoáng vật. Muốn tự tay vê viên, hãy làm Mè Đen Hoàn.",
+    lamThu: {
+      ten: "Học nhìn lửa với một nắm mè",
+      moTa: "Giữ lửa là nửa nghề luyện đan. Ba chảo mè nhỏ cho thấy văn hỏa với võ hỏa khác nhau thế nào.",
+      thoiGian: "20 phút",
+      canCo: ["Ba muỗng canh mè trắng, vì mè trắng dễ thấy đổi màu. Dị ứng mè thì dùng gạo", "Chảo đáy dày, đĩa sứ trắng"],
+      buoc: [
+        "Võ hỏa: chảo nóng, lửa lớn, cho một muỗng vào, đảo bốn mươi giây rồi trút ra. Nếm: ngoài sậm, trong còn sống.",
+        "Văn hỏa: để chảo nguội bớt, lửa nhỏ nhất, một muỗng, đảo năm sáu phút tới khi vàng đều. Trút ra ngay.",
+        "Lửa dư: làm như lần hai nhưng tắt bếp sớm một phút, để mè nằm lại trong chảo. Xem nó tự sậm thêm bao nhiêu.",
+        "Bày ba nhúm cạnh nhau trên đĩa, nhìn màu, ngửi, nếm. Ghi lại số phút.",
+        "Lần tới vẫn nhìn chảo nhưng để tai làm việc: tiếng lép bép dày lên rồi thưa đi. Lúc bắt đầu thưa là lúc tắt bếp.",
+      ],
+      xong: "Nói được chảo nào quá lửa chỉ bằng mùi. Tới đó thì mở phương Mè Đen Hoàn ra mà vê viên.",
+    },
   },
   {
     slug: "luyen-khi-cu", ten: "Luyện Khí Cụ", han: "煉器",
@@ -42,6 +56,20 @@ export const NGHE: Nghe[] = [
     ],
     loiHay: ["Tiếc quặng kém, trộn vào phôi", "Khắc văn khi phôi đã nguội", "Nhờ người khác khai linh hộ"],
     ngoaiDoi: "Nghề rèn kiếm gấp thép, đúc chuông đồng, đúc gương đồng đều có thật và rất tinh xảo. Kiếm Việt Vương Câu Tiễn đào được năm 1965 sau hơn hai nghìn năm vẫn còn sắc.",
+    lamThu: {
+      ten: "Khắc một con ấn bằng cục tẩy",
+      moTa: "Đủ các chặng của nghề mà không cần lò: chọn phôi, khắc văn, thử, rồi đóng dấu nhận chủ.",
+      thoiGian: "40 phút",
+      canCo: ["Cục tẩy loại lớn, mới", "Dao rọc giấy lưỡi mới, bút chì, giấy mờ", "Mực dấu hoặc bút lông màu"],
+      buoc: [
+        "Chọn phôi: cục tẩy phẳng, không nứt. Vẽ lên giấy một hình đơn giản, nét dày ít nhất hai ly.",
+        "In ngược: tô đậm bằng bút chì, úp giấy xuống mặt tẩy, miết móng tay. Hình trên tẩy phải ngược với hình trên giấy.",
+        "Khắc văn: rạch quanh nét, lưỡi dao nghiêng ra ngoài để chân nét rộng hơn đỉnh. Xoay cục tẩy, đừng xoay dao. Ngón tay giữ luôn nằm sau lưỡi dao.",
+        "Bỏ nền: khoét phần không có hình xuống sâu chừng hai ly, từng lát mỏng.",
+        "Khai linh: thoa mực, đóng thử. Chỗ nào in thừa thì gọt bớt, đóng lại. Ghi tên mình bên dưới dấu đầu tiên.",
+      ],
+      xong: "Dấu thứ năm rõ hơn dấu thứ nhất. Trẻ em làm thì người lớn cầm dao.",
+    },
   },
   {
     slug: "khoi-loi", ten: "Luyện Khôi Lỗi", han: "傀儡",
@@ -63,6 +91,20 @@ export const NGHE: Nghe[] = [
     ],
     loiHay: ["Làm to trước khi làm được con nhỏ", "Dùng gỗ tươi, khớp cong khi khô", "Điều khiển nhiều con khi thần thức còn yếu"],
     ngoaiDoi: "Sách Liệt Tử kể thợ khéo Yển Sư dâng vua người gỗ biết múa hát. Múa rối nước của Việt Nam và búp bê trà của Nhật là những khôi lỗi có thật, chạy bằng nước, dây và lò xo.",
+    lamThu: {
+      ten: "Con rối giấy giật dây",
+      moTa: "Khung, khớp và dây, đủ ba phần của một con khôi lỗi. Kéo dây một cái, cả tay lẫn chân cùng giơ lên.",
+      thoiGian: "45 phút",
+      canCo: ["Bìa cứng", "Bốn ghim hai chân, hoặc chỉ to thắt nút hai đầu", "Chỉ, kéo, cái dùi giấy"],
+      buoc: [
+        "Tạc chi: vẽ thân liền đầu, hai tay, hai chân lên bìa rồi cắt rời. Đầu trong của tay chân chừa dài thêm hai phân để giấu sau lưng thân.",
+        "Lắp khớp: đục lỗ ở vai, ở hông và trên tay chân, xỏ ghim rồi bẻ lỏng. Khớp phải tự rơi xuống khi buông tay.",
+        "Buộc dây ngang: phía sau lưng, đục lỗ thứ hai ở đầu trong của mỗi chi, nằm về phía trong so với khớp. Nối hai tay bằng một sợi chỉ, hai chân bằng một sợi khác, vừa căng lúc tay chân buông.",
+        "Buộc dây dọc: thắt một sợi dài vào giữa hai sợi ngang, thả đuôi xuống dưới chân.",
+        "Truyền thần niệm: tay giữ đầu con rối, tay kia kéo dây xuống rồi thả. Chi nào lười thì nới ghim ở chi ấy.",
+      ],
+      xong: "Kéo một sợi mà bốn chi cùng động. Muốn nó vẫy chào thì phải nghĩ xem nên bỏ bớt sợi nào.",
+    },
   },
   {
     slug: "che-phu", ten: "Chế Phù", han: "制符",
@@ -84,6 +126,20 @@ export const NGHE: Nghe[] = [
     ],
     loiHay: ["Vẽ khi đói hoặc đang vội", "Để phù ẩm", "Mang quá nhiều loại rồi rút nhầm"],
     ngoaiDoi: "Bùa chú là một phần của Đạo giáo và tín ngưỡng dân gian. Các hình phù ở trang này do chúng tôi tự nghĩ ra để minh họa, không phải phù của môn phái nào.",
+    lamThu: {
+      ten: "Một chữ, một hơi",
+      moTa: "Phần có thật của nghề vẽ phù là chuyện này: tay đi liền một nét khi hơi thở đi ra.",
+      thoiGian: "15 phút",
+      canCo: ["Bút lông và mực, hoặc một cây bút dạ đầu to", "Vài tờ giấy báo cũ", "Một chữ mình thích: An, Tâm, hay tên con mình"],
+      buoc: [
+        "Tĩnh tâm: ngồi thẳng, thở mười hơi, mắt nhìn tờ giấy trắng. Tưởng trước chữ ấy nằm ở đâu, to bao nhiêu.",
+        "Đi thử trên không: tay cầm bút, cách mặt giấy một gang, vẽ cả chữ ba lần theo hơi thở ra.",
+        "Hít vào, đặt bút. Thở ra và viết trọn chữ, không dừng, không tô lại.",
+        "Đặt bút xuống, thở một hơi, rồi mới nhìn. Làm mười lần, mỗi lần một chỗ trống mới.",
+        "Phong ấn: chọn chữ ưng nhất, ghi ngày bên cạnh. Bỏ các tờ còn lại.",
+      ],
+      xong: "Nét cuối vẫn còn hơi để đi. Chữ thứ mười ít run hơn chữ thứ nhất, dù chưa chắc đẹp hơn.",
+    },
   },
   {
     slug: "tran-phap", ten: "Bày Trận", han: "陣法",
@@ -105,6 +161,20 @@ export const NGHE: Nghe[] = [
     ],
     loiHay: ["Bày theo sách mà không xem đất", "Quên chừa lối ra cho mình", "Để trận nhãn ở chỗ ai cũng đoán được"],
     ngoaiDoi: "Bát trận đồ gắn với tên Gia Cát Lượng là phép dàn quân có thật trong sử. Phong thủy và quy hoạch thành quách cũng dựa vào việc đọc thế đất, hướng gió, dòng nước.",
+    lamThu: {
+      ten: "Dò gió trong nhà",
+      moTa: "Xem thế đất, cắm cờ, mở trận: làm với căn phòng nóng nhất nhà, và nó mát hơn thật.",
+      thoiGian: "30 phút, chọn buổi chiều có gió",
+      canCo: ["Một dải giấy ăn mỏng buộc vào đầu đũa, đó là trận kỳ", "Giấy vẽ sơ đồ nhà", "Một cái quạt"],
+      buoc: [
+        "Xem thế: vẽ mặt bằng, đánh dấu cửa sổ, cửa đi, chỗ nắng chiếu, chỗ tủ che.",
+        "Cắm cờ: mở hết cửa, cầm dải giấy đứng ở từng cửa. Giấy bay vào trong là gió vào, bay ra là gió ra. Vẽ mũi tên lên sơ đồ.",
+        "Tìm trận nhãn: chỗ các mũi tên đi qua nhiều nhất. Bàn học, giường, ghế ngồi nên ở gần đường ấy.",
+        "Vẽ trận văn: dời thứ đang chắn đường gió. Mở cửa vào hẹp, cửa ra rộng thì gió qua người nhanh hơn.",
+        "Khởi trận: chiều tối, khi ngoài trời đã mát hơn trong nhà, đặt quạt sát cửa gió ra, thổi hướng ra ngoài. Nó kéo khí mát vào từ phía bên kia.",
+      ],
+      xong: "Ngồi ở trận nhãn thấy gió đi qua da dù quạt không chĩa vào mình.",
+    },
   },
 ];
 

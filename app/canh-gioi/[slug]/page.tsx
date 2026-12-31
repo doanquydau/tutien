@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnTrien } from "@/components/an-trien";
 import { BanKhac } from "@/components/ban-khac";
+import { LamThu } from "@/components/lam-thu";
 import { ThangCanhGioi } from "@/components/thang-canh-gioi";
 import { NGHE, VAT_PHAM } from "@/data/bach-nghe";
 import { CANH_GIOI } from "@/data/canh-gioi";
@@ -92,17 +93,20 @@ export default async function TrangMotCanhGioi({ params }: PageProps<"/canh-gioi
         </section>
 
         <section className={s.phan}>
-          <h2 className="thu-phap tua-2">Cách vận dụng</h2>
-          <div className={s.hai}>
-            <div>
-              <h3>Trong truyện</h3>
-              <Y ds={c.trongTruyen} />
-            </div>
-            <div>
-              <h3>Ngoài đời</h3>
-              <Y ds={c.ngoaiDoi} />
-            </div>
+          <h2 className="thu-phap tua-2">Trong truyện thì làm được gì</h2>
+          <Y ds={c.trongTruyen} />
+        </section>
+
+        <section className={s.phan} id="ngoai-doi">
+          <h2 className="thu-phap tua-2">Ngoài đời thì tập gì</h2>
+          <div className={s.thu}>
+            {c.ngoaiDoi.map((v) => (
+              <LamThu key={v.ten} v={v} />
+            ))}
           </div>
+          <p className={s.qua}>
+            <strong>{c.so < 9 ? "Khi nào thì sang bậc sau." : "Rồi sao nữa."}</strong> {c.quaBac}
+          </p>
         </section>
 
         <section className={s.phan}>

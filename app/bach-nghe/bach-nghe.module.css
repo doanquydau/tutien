@@ -58,3 +58,5 @@
 .dan a:hover { color: var(--son); }
 .dan img { width: 100%; background: var(--tam); border: 2px solid var(--muc); margin-bottom: 0.4rem; }
 .hoi { margin-top: 1.1rem; line-height: 1.5; }
+.xuong { margin-top: 1.4rem; }
+.thu { display: grid; gap: 1.4rem; justify-items: start; margin-top: 1.6rem; max-width: 52rem; }

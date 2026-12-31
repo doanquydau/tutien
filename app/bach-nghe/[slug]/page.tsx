@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BanKhac } from "@/components/ban-khac";
+import { LamThu } from "@/components/lam-thu";
 import { NGHE, nghe, vatPhamCuaNghe } from "@/data/bach-nghe";
 import { canhGioi } from "@/data/canh-gioi";
 import { DAN_DUOC } from "@/data/dan-duoc";
@@ -31,6 +32,9 @@ export default async function TrangMotNghe({ params }: PageProps<"/bach-nghe/[sl
           </span>
         </div>
         <p className="dan-nhap">{n.tomTat}</p>
+        <a className={`nut ${s.xuong}`} href="#ngoai-doi">
+          Làm thử tại nhà
+        </a>
       </header>
 
       <section className={s.phan}>
@@ -155,9 +159,17 @@ export default async function TrangMotNghe({ params }: PageProps<"/bach-nghe/[sl
         </section>
       )}
 
-      <section className={s.phan}>
+      <section className={s.phan} id="ngoai-doi">
         <h2 className="thu-phap tua-2">Ngoài đời</h2>
         <p className="doan">{n.ngoaiDoi}</p>
+        <div className={s.thu}>
+          <LamThu v={n.lamThu} />
+          {n.slug === "luyen-dan" && (
+            <Link className="nut" href="/dan-duoc/me-den-hoan">
+              Mở phương Mè Đen Hoàn
+            </Link>
+          )}
+        </div>
       </section>
     </article>
   );

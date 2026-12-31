@@ -34,12 +34,21 @@ Toàn bộ chữ nằm trong `data/`, trang tự dựng theo dữ liệu:
 | --- | --- |
 | `data/linh-khi.ts` | Linh khí, thổ nạp, ngũ hành, linh thạch và thứ giống nó ngoài đời |
 | `data/canh-gioi.ts` | Chín cảnh giới |
-| `data/cong-phap.ts` | Công pháp, từng thế, hơi thở, số giây |
+| `data/nhap-mon.ts` | Trang Nhập môn: chọn bài, bốn thế nền, lịch bốn tuần, khi nào dừng, từ điển |
+| `data/bai-tap.ts` | Mười một bài tập thật: chuẩn bị, từng động tác, lỗi hay gặp, lộ trình, hỏi đáp |
+| `data/cong-phap.ts` | Năm bộ chỉ có trong truyện, mỗi bộ kèm một việc làm thử được |
 | `data/than-thuc.ts` | Tầm vươn, đường luyện và các thuật dùng thần thức |
 | `data/dai-dao.ts` | Ba mươi đạo chia sáu nhóm, bốn bước cảm ngộ, năm độ sâu |
 | `data/dan-duoc.ts` | Đan trong truyện và phương làm được trong bếp |
 | `data/bach-nghe.ts` | Năm nghề và các vật phẩm luyện ra |
 | `data/kieu.ts` | Kiểu dữ liệu. Thêm mục mới thì thêm slug ở đây trước |
+
+Mỗi thế trong `data/bai-tap.ts` khai một trong hai kiểu, phòng tập đọc thẳng từ đó:
+
+- `giay: 120` cho thế giữ yên, tính bằng giây.
+- `lap: { vao, lan, hit, tho, ben }` cho thế lặp lại: số lần, lời nhắc lúc hít, lời nhắc lúc thở, tên hai bên nếu có đổi bên.
+
+Tổng số phút của bài tự tính trong `components/gio-tap.ts`, đừng gõ tay vào nội dung nếu tránh được.
 
 ## Tranh
 

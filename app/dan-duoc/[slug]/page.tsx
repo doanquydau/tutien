@@ -158,6 +158,12 @@ function TrongBep({ p }: { p: PhamPhuong }) {
                 </li>
               ))}
             </ul>
+            <h3 className={s.nhoTua}>Đồ dùng</h3>
+            <ul className={s.gach}>
+              {p.dungCu.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
           </div>
           <div>
             <h2 className="thu-phap tua-2" style={{ marginTop: 0 }}>
@@ -165,12 +171,41 @@ function TrongBep({ p }: { p: PhamPhuong }) {
             </h2>
             <ol className={s.cach}>
               {p.buoc.map((b) => (
-                <li key={b}>
-                  <span>{b}</span>
+                <li key={b.ten}>
+                  <div>
+                    <h3>
+                      {b.ten} {b.lau && <span>{b.lau}</span>}
+                    </h3>
+                    <p>{b.moTa}</p>
+                    <p className="phu">Được khi: {b.nhin.charAt(0).toLowerCase() + b.nhin.slice(1)}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+      <section className={`${s.phan} ${s.hai}`}>
+        <div>
+          <h2 className="thu-phap tua-2">Lỡ tay thì chữa</h2>
+          <ul className={s.gach}>
+            {p.cuu.map((l) => (
+              <li key={l.loi}>
+                <strong>{l.loi}.</strong> {l.sua}.
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="thu-phap tua-2">Thiếu thì thay</h2>
+          <ul className={s.gach}>
+            {p.doiVi.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+          <p className={s.cat}>
+            <strong>Cất giữ.</strong> {p.cat}
+          </p>
         </div>
       </section>
       <section className={`${s.phan} ${s.can} doan`}>

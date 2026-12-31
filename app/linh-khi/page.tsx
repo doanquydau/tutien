@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BanKhac } from "@/components/ban-khac";
+import { LamThu } from "@/components/lam-thu";
 import { TranhDanhSo } from "@/components/tranh-danh-so";
-import { GOC_TICH_KHI, LINH_CAN, LOI_THO_NAP, NGOAI_DOI_KHI, NGU_HANH, NHU_NUOC, NOI, THO_NAP } from "@/data/linh-khi";
+import { GOC_TICH_KHI, LINH_CAN, LOI_THO_NAP, NGOAI_DOI_KHI, NGU_HANH, NHU_NUOC, NOI, THO_NAP, THO_NAP_THU } from "@/data/linh-khi";
 import toaDo from "@/data/toa-do-linh-mach.json";
 import s from "./linh-khi.module.css";
 
@@ -97,11 +98,10 @@ export default function TrangLinhKhi() {
               </ul>
             </div>
             <div>
-              <h3>Tập thử ngoài đời</h3>
-              <p>Bỏ linh khí đi thì phần còn lại là thở chậm bằng bụng, ai cũng tập được. Bài Tĩnh Tọa Điều Tức dạy đúng phần đó, mười phút, có hình và vòng dẫn hơi thở.</p>
-              <Link className="nut" href="/cong-phap/tinh-toa">
-                Mở bài Tĩnh Tọa
-              </Link>
+              <LamThu v={THO_NAP_THU} />
+              <p className={s.tiep}>
+                Quen rồi thì ngồi dậy mà tập. Bài <Link href="/cong-phap/tinh-toa">Tĩnh Tọa Điều Tức</Link> dạy tiếp phần đó, có hình từng thế và vòng dẫn hơi thở.
+              </p>
             </div>
           </div>
         </section>
